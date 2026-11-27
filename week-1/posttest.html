@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>สัปดาห์ 1: แบบทดสอบ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-family: Prompt, sans-serif;
+      }
+
+      pre,
+      code {
+        font-family: ui-monospace, monospace;
+      }
+
+      .slide {
+        display: none;
+      }
+
+      .slide.active {
+        display: flex;
+      }
+
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #2563eb;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen bg-slate-100 text-slate-900">
+    <main class="mx-auto max-w-4xl px-5 py-8">
+      <a class="text-blue-700" href="../index.html">กลับหน้าแผนการสอน</a>
+      <header class="my-8">
+        <p class="text-sm text-blue-700">สัปดาห์ 01</p>
+        <h1 class="text-3xl font-semibold">แบบทดสอบหลังเรียน</h1>
+        <p class="mt-2 text-slate-600">
+          เลือกคำตอบที่ถูกที่สุด คะแนนจะแสดงทันทีหลังตรวจคำตอบ
+        </p>
+      </header>
+      <div id="questions" class="space-y-5"></div>
+      <button
+        id="check"
+        class="mt-7 rounded-lg bg-slate-900 px-5 py-3 text-white"
+      >
+        ตรวจคะแนน
+      </button>
+      <p id="score" class="mt-4 text-xl font-semibold" aria-live="polite"></p>
+    </main>
+    <script>
+      const data = [
+        {
+          q: "OS มีหน้าที่ใดในงานจัดการไฟล์?",
+          options: [
+            "จัดระเบียบและเข้าถึงไฟล์บนอุปกรณ์",
+            "แปลง HTML เป็นภาพ",
+            "กำหนดสีหน้าเว็บ",
+          ],
+          answer: "จัดระเบียบและเข้าถึงไฟล์บนอุปกรณ์",
+          explain: "ระบบปฏิบัติการดูแลไฟล์และโฟลเดอร์ รวมถึงการอ่านเขียนข้อมูล",
+        },
+        {
+          q: "คำสั่งใดแสดงโฟลเดอร์ปัจจุบันใน PowerShell?",
+          options: ["pwd", "cd", "mkdir"],
+          answer: "pwd",
+          explain: "pwd แสดงตำแหน่งโฟลเดอร์ปัจจุบัน",
+        },
+        {
+          q: "คำสั่งใดใช้เข้าโฟลเดอร์ย่อยชื่อ site?",
+          options: ["cd site", "ls site", "pwd site"],
+          answer: "cd site",
+          explain: "cd เปลี่ยนตำแหน่งทำงานไปยังโฟลเดอร์ที่ระบุ",
+        },
+        {
+          q: "จาก pages/about.html จะอ้างถึง images/a.png ที่อยู่นอก pages อย่างไร?",
+          options: ["../images/a.png", "./images/a.png", "/pages/images/a.png"],
+          answer: "../images/a.png",
+          explain: ".. หมายถึงย้อนขึ้นไปหนึ่งระดับ แล้วจึงเข้าโฟลเดอร์ images",
+        },
+        {
+          q: "Absolute path มีลักษณะใด?",
+          options: [
+            "เริ่มจากตำแหน่งรากหรือไดรฟ์",
+            "อ้างจากไฟล์ปัจจุบันเสมอ",
+            "ใช้ได้เฉพาะรูปภาพ",
+          ],
+          answer: "เริ่มจากตำแหน่งรากหรือไดรฟ์",
+          explain:
+            "Absolute path ระบุตำแหน่งเต็ม ส่วน relative path เริ่มเทียบจากไฟล์ปัจจุบัน",
+        },
+        {
+          q: "IP address และ port เปรียบได้กับอะไร?",
+          options: ["ที่อยู่ตึกและเลขห้อง", "ชื่อคนและรหัสผ่าน", "ถนนและสีประตู"],
+          answer: "ที่อยู่ตึกและเลขห้อง",
+          explain: "IP ใช้ระบุเครื่อง ส่วน port ระบุบริการที่กำลังรอรับการเชื่อมต่อ",
+        },
+        {
+          q: "localhost หมายถึงเครื่องใด?",
+          options: [
+            "เครื่องที่กำลังใช้งาน",
+            "เครื่องของผู้ให้บริการอินเทอร์เน็ต",
+            "ทุกเครื่องในเครือข่าย",
+          ],
+          answer: "เครื่องที่กำลังใช้งาน",
+          explain: "localhost ชี้กลับมายังอุปกรณ์ตัวเอง จึงใช้แทนที่อยู่สาธารณะไม่ได้",
+        },
+        {
+          q: "ทำไมเพื่อนเปิด localhost ของเราไม่ได้?",
+          options: [
+            "localhost ของเพื่อนชี้ไปที่เครื่องเพื่อนเอง",
+            "HTML ห้ามแชร์",
+            "port ใช้ได้แค่ครั้งเดียว",
+          ],
+          answer: "localhost ของเพื่อนชี้ไปที่เครื่องเพื่อนเอง",
+          explain:
+            "ต้องเปิดบริการให้เข้าถึงจากเครือข่ายหรือต่อผ่าน tunnel ที่เปิดทางเข้าจากภายนอก",
+        },
+        {
+          q: "แท็กใดเป็นหัวข้อหลักของเอกสาร?",
+          options: ["h1", "p", "div"],
+          answer: "h1",
+          explain: "h1 ใช้ระบุหัวข้อระดับบนสุดของหน้า",
+        },
+        {
+          q: "Flexbox ควรใช้คำสั่งใดเพื่อให้รายการขึ้นบรรทัดใหม่เมื่อพื้นที่ไม่พอ?",
+          options: ["flex-wrap: wrap", "position: fixed", "float: none"],
+          answer: "flex-wrap: wrap",
+          explain: "flex-wrap ช่วยให้รายการย้ายลงบรรทัดใหม่ เหมาะกับหน้าจอแคบ",
+        },
+      ];
+      const root = document.getElementById("questions");
+      root.innerHTML = data
+        .map(
+          (x, i) =>
+            `<fieldset class="rounded-xl border bg-white p-5"><legend class="font-semibold">${i + 1}. ${x.q}</legend><div class="mt-3 space-y-2">${x.options.map((o) => `<label class="flex gap-2"><input type="radio" name="q${i}" value="${o}"> <span>${o}</span></label>`).join("")}</div><p class="explain hidden mt-3 text-sm text-slate-700"></p></fieldset>`,
+        )
+        .join("");
+      document.getElementById("check").onclick = () => {
+        let score = 0;
+        data.forEach((x, i) => {
+          const picked = document.querySelector(`input[name=q${i}]:checked`);
+          if (picked?.value === x.answer) score++;
+          const p = root.children[i].querySelector(".explain");
+          p.textContent = `คำตอบ: ${x.answer} — ${x.explain}`;
+          p.classList.remove("hidden");
+          root.children[i].classList.toggle(
+            "border-emerald-500",
+            picked?.value === x.answer,
+          );
+          root.children[i].classList.toggle(
+            "border-red-400",
+            picked?.value !== x.answer,
+          );
+        });
+        document.getElementById("score").textContent =
+          `คะแนน: ${score} / ${data.length}`;
+      };
+    </script>
+  </body>
+</html>

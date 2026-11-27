@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "dev": "nuxt dev"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.0.0",
+    "nuxt": "^3.15.0"
+  }
+}

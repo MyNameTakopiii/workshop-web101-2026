@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>สัปดาห์ 2: แบบทดสอบ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-family: Prompt, sans-serif;
+      }
+      pre,
+      code {
+        font-family: ui-monospace, monospace;
+      }
+      .slide {
+        display: none;
+      }
+      .slide.active {
+        display: flex;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #2563eb;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-slate-100 text-slate-900">
+    <main class="mx-auto max-w-4xl px-5 py-8">
+      <a class="text-blue-700" href="../index.html">กลับหน้าแผนการสอน</a>
+      <header class="my-8">
+        <p class="text-sm text-blue-700">สัปดาห์ 02</p>
+        <h1 class="text-3xl font-semibold">แบบทดสอบก่อนเรียน</h1>
+        <p class="mt-2 text-slate-600">
+          เลือกคำตอบที่ถูกที่สุด คะแนนจะแสดงทันทีหลังตรวจคำตอบ
+        </p>
+      </header>
+      <div id="questions" class="space-y-5"></div>
+      <button
+        id="check"
+        class="mt-7 rounded-lg bg-slate-900 px-5 py-3 text-white"
+      >
+        ตรวจคะแนน
+      </button>
+      <p id="score" class="mt-4 text-xl font-semibold" aria-live="polite"></p>
+    </main>
+    <script>
+      const data = [
+        {
+          q: "คำสั่งใดประกาศค่าที่ไม่ต้องการให้กำหนดใหม่?",
+          options: ["const", "let", "var"],
+          answer: "const",
+          explain:
+            "ใช้ const เมื่อไม่ต้องกำหนดตัวแปรใหม่ ส่วน let ใช้เมื่อจำเป็นต้องเปลี่ยนค่า",
+        },
+        {
+          q: "ฟังก์ชันมีหน้าที่หลักอย่างไร?",
+          options: ["รวมคำสั่งที่เรียกใช้ซ้ำได้", "สร้างโฟลเดอร์", "จัดรูปแบบ CSS"],
+          answer: "รวมคำสั่งที่เรียกใช้ซ้ำได้",
+          explain: "ฟังก์ชันตั้งชื่อให้ชุดคำสั่งและรับข้อมูลผ่านพารามิเตอร์ได้",
+        },
+        {
+          q: "querySelector ใช้ทำอะไร?",
+          options: [
+            "เลือกองค์ประกอบแรกที่ตรงกับ CSS selector",
+            "ส่งข้อมูลไปฐานข้อมูล",
+            "สร้างไฟล์ JSON",
+          ],
+          answer: "เลือกองค์ประกอบแรกที่ตรงกับ CSS selector",
+          explain: "querySelector ค้นหาองค์ประกอบแรกที่ตรงกับ selector ใน DOM",
+        },
+        {
+          q: "addEventListener ใช้ทำอะไร?",
+          options: ["รอเหตุการณ์แล้วเรียกฟังก์ชัน", "เปลี่ยนชนิดข้อมูล", "สร้างตัวแปรคงที่"],
+          answer: "รอเหตุการณ์แล้วเรียกฟังก์ชัน",
+          explain: "ใช้ผูกฟังก์ชันเข้ากับเหตุการณ์ เช่น click หรือ submit",
+        },
+        {
+          q: "ค่าในช่อง input อ่านด้วยอะไร?",
+          options: ["element.value", "element.text", "element.href"],
+          answer: "element.value",
+          explain: "value คือค่าปัจจุบันที่ผู้ใช้กรอกใน input",
+        },
+        {
+          q: "Array เหมาะกับข้อมูลแบบใด?",
+          options: ["รายการหลายค่าเรียงลำดับ", "ข้อมูลหนึ่งคู่เท่านั้น", "รูปแบบสี"],
+          answer: "รายการหลายค่าเรียงลำดับ",
+          explain: "Array เก็บสมาชิกหลายตัวและวนอ่านตามลำดับได้",
+        },
+        {
+          q: "Object เก็บข้อมูลอย่างไร?",
+          options: ["เป็นคู่ key และ value", "เป็นรายการที่ไม่มีชื่อ", "เป็นคำสั่ง HTML"],
+          answer: "เป็นคู่ key และ value",
+          explain: "Object จัดกลุ่มข้อมูลตามชื่อคุณสมบัติ เช่น name และ content",
+        },
+        {
+          q: "JSON ใช้ทำอะไร?",
+          options: ["แลกเปลี่ยนข้อมูลแบบข้อความที่มีโครงสร้าง", "จัดหน้าเว็บ", "เปิด port"],
+          answer: "แลกเปลี่ยนข้อมูลแบบข้อความที่มีโครงสร้าง",
+          explain: "JSON เป็นรูปแบบข้อความที่ระบบต่างภาษาใช้แลกเปลี่ยนข้อมูล",
+        },
+        {
+          q: "ก่อนเขียนลง Array จากฟอร์มควรทำอะไร?",
+          options: ["ตรวจและอ่านค่าจากช่องกรอก", "ลบ DOM ทั้งหมด", "เปลี่ยนสีหน้าเว็บ"],
+          answer: "ตรวจและอ่านค่าจากช่องกรอก",
+          explain: "อ่านค่าและตรวจค่าว่างก่อนเก็บช่วยลดข้อมูลที่ไม่สมบูรณ์",
+        },
+        {
+          q: "Prompt ที่ช่วยให้ AI แก้โค้ดได้ตรงควรมีอะไร?",
+          options: [
+            "บริบท เป้าหมาย ข้อจำกัด และวิธีตรวจผล",
+            "ขอให้ทำให้ดีโดยไม่บอกรายละเอียด",
+            "ส่งเฉพาะชื่อภาษาโปรแกรม",
+          ],
+          answer: "บริบท เป้าหมาย ข้อจำกัด และวิธีตรวจผล",
+          explain: "รายละเอียดและเกณฑ์ตรวจช่วยให้ AI สร้างงานที่ตรวจสอบได้",
+        },
+      ];
+      const root = document.getElementById("questions");
+      root.innerHTML = data
+        .map(
+          (x, i) =>
+            `<fieldset class="rounded-xl border bg-white p-5"><legend class="font-semibold">${i + 1}. ${x.q}</legend><div class="mt-3 space-y-2">${x.options.map((o) => `<label class="flex gap-2"><input type="radio" name="q${i}" value="${o}"> <span>${o}</span></label>`).join("")}</div><p class="explain hidden mt-3 text-sm text-slate-700"></p></fieldset>`,
+        )
+        .join("");
+      document.getElementById("check").onclick = () => {
+        let score = 0;
+        data.forEach((x, i) => {
+          const picked = document.querySelector(`input[name=q${i}]:checked`);
+          if (picked?.value === x.answer) score++;
+          const p = root.children[i].querySelector(".explain");
+          p.textContent = `คำตอบ: ${x.answer} — ${x.explain}`;
+          p.classList.remove("hidden");
+          root.children[i].classList.toggle(
+            "border-emerald-500",
+            picked?.value === x.answer,
+          );
+          root.children[i].classList.toggle(
+            "border-red-400",
+            picked?.value !== x.answer,
+          );
+        });
+        document.getElementById("score").textContent =
+          `คะแนน: ${score} / ${data.length}`;
+      };
+    </script>
+  </body>
+</html>

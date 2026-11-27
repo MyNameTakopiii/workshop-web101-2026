@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>สัปดาห์ 4: แบบทดสอบ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-family: Prompt, sans-serif;
+      }
+
+      pre,
+      code {
+        font-family: ui-monospace, monospace;
+      }
+
+      .slide {
+        display: none;
+      }
+
+      .slide.active {
+        display: flex;
+      }
+
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #2563eb;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen bg-slate-100 text-slate-900">
+    <main class="mx-auto max-w-4xl px-5 py-8">
+      <a class="text-blue-700" href="../index.html">กลับหน้าแผนการสอน</a>
+      <header class="my-8">
+        <p class="text-sm text-blue-700">สัปดาห์ 04</p>
+        <h1 class="text-3xl font-semibold">แบบทดสอบก่อนเรียน</h1>
+        <p class="mt-2 text-slate-600">
+          เลือกคำตอบที่ถูกที่สุด คะแนนจะแสดงทันทีหลังตรวจคำตอบ
+        </p>
+      </header>
+      <div id="questions" class="space-y-5"></div>
+      <button
+        id="check"
+        class="mt-7 rounded-lg bg-slate-900 px-5 py-3 text-white"
+      >
+        ตรวจคะแนน
+      </button>
+      <p id="score" class="mt-4 text-xl font-semibold" aria-live="polite"></p>
+    </main>
+    <script>
+      const data = [
+        {
+          q: "ข้อดีสำคัญของ Cloud DB หลัง Deploy คืออะไร?",
+          options: [
+            "เว็บที่ออนไลน์เข้าถึงฐานข้อมูลเดียวกันได้",
+            "ไม่ต้องตรวจสิทธิ์",
+            "ไม่ต้องมีเครือข่าย",
+          ],
+          answer: "เว็บที่ออนไลน์เข้าถึงฐานข้อมูลเดียวกันได้",
+          explain: "ฐานข้อมูลบน cloud ให้บริการออนไลน์และเชื่อมกับ deployment ได้",
+        },
+        {
+          q: ".env ใช้เก็บอะไร?",
+          options: [
+            "ค่าตั้งค่าลับที่ไม่ควรใส่ใน source code",
+            "HTML templates",
+            "ภาพหน้าเว็บ",
+          ],
+          answer: "ค่าตั้งค่าลับที่ไม่ควรใส่ใน source code",
+          explain: "ไฟล์ .env เก็บค่าระหว่างพัฒนา และต้องกันออกจาก Git",
+        },
+        {
+          q: "runtimeConfig ฝั่ง server ช่วยอะไร?",
+          options: [
+            "อ่านค่าตั้งค่าตอนรันโดยไม่ฝังค่า secret ใน client",
+            "จัดรูปแบบหน้าเว็บ",
+            "สร้างฐานข้อมูลใน browser",
+          ],
+          answer: "อ่านค่าตั้งค่าตอนรันโดยไม่ฝังค่า secret ใน client",
+          explain: "secret ควรอยู่ใน private runtime config และใช้ใน server เท่านั้น",
+        },
+        {
+          q: "useFetch เหมาะกับงานใด?",
+          options: [
+            "โหลดข้อมูลที่ผูกกับสถานะหน้าและต้องการ pending/error",
+            "ลบตาราง",
+            "เปลี่ยนค่า .env",
+          ],
+          answer: "โหลดข้อมูลที่ผูกกับสถานะหน้าและต้องการ pending/error",
+          explain: "useFetch ให้สถานะข้อมูลและรองรับ lifecycle ของ Nuxt",
+        },
+        {
+          q: "$fetch มักใช้กับงานใด?",
+          options: ["ส่ง action เช่น POST จากการกดปุ่ม", "แสดง CSS", "ตั้งค่า DNS"],
+          answer: "ส่ง action เช่น POST จากการกดปุ่ม",
+          explain: "$fetch เหมาะกับการเรียก request ตามเหตุการณ์ผู้ใช้",
+        },
+        {
+          q: "หลัง POST สำเร็จเพื่อโหลดรายการใหม่ควรทำอะไร?",
+          options: ["เรียก refresh()", "ล้างฐานข้อมูล", "ปิด server"],
+          answer: "เรียก refresh()",
+          explain: "refresh ขอข้อมูลใหม่จาก useFetch เพื่ออัปเดตหน้าจอ",
+        },
+        {
+          q: "Browser DevTools ช่วยดูอะไรได้ดี?",
+          options: [
+            "สถานะ request และ error ฝั่ง client",
+            "ไฟล์ฐานข้อมูลบน server โดยตรง",
+            "รหัสผ่าน cloud ที่ซ่อนอยู่",
+          ],
+          answer: "สถานะ request และ error ฝั่ง client",
+          explain:
+            "แท็บ Network และ Console ช่วยตรวจ URL, status และ error ฝั่ง browser",
+        },
+        {
+          q: "ถ้า API error ตอน deploy ควรตรวจอะไรควบคู่กัน?",
+          options: [
+            "Server logs และค่าตั้งค่าใน environment",
+            "สีของปุ่มอย่างเดียว",
+            "ประวัติการพิมพ์",
+          ],
+          answer: "Server logs และค่าตั้งค่าใน environment",
+          explain: "ปัญหาฝั่ง server และค่าตั้งค่ามักเห็นใน deployment logs",
+        },
+        {
+          q: "เหตุใดต้องใส่ .env ใน .gitignore?",
+          options: [
+            "ป้องกัน secret ถูก commit ขึ้น repository",
+            "ทำให้หน้าเว็บโหลดเร็ว",
+            "บังคับใช้ HTTPS",
+          ],
+          answer: "ป้องกัน secret ถูก commit ขึ้น repository",
+          explain: "ไฟล์ .env อาจมี key และรหัสลับ จึงไม่ควรเผยแพร่ใน Git",
+        },
+        {
+          q: "ก่อนส่งมอบเว็บที่ Deploy แล้วควรตรวจอะไร?",
+          options: [
+            "เปิด URL จริงและทดลองเพิ่ม/อ่าน/ลบข้อมูล",
+            "ดูเฉพาะหน้าแรกในเครื่อง",
+            "ลบไฟล์ .gitignore",
+          ],
+          answer: "เปิด URL จริงและทดลองเพิ่ม/อ่าน/ลบข้อมูล",
+          explain: "ทดสอบ flow บนระบบจริงยืนยันทั้ง frontend, API และฐานข้อมูล",
+        },
+      ];
+      const root = document.getElementById("questions");
+      root.innerHTML = data
+        .map(
+          (x, i) =>
+            `<fieldset class="rounded-xl border bg-white p-5"><legend class="font-semibold">${i + 1}. ${x.q}</legend><div class="mt-3 space-y-2">${x.options.map((o) => `<label class="flex gap-2"><input type="radio" name="q${i}" value="${o}"> <span>${o}</span></label>`).join("")}</div><p class="explain hidden mt-3 text-sm text-slate-700"></p></fieldset>`,
+        )
+        .join("");
+      document.getElementById("check").onclick = () => {
+        let score = 0;
+        data.forEach((x, i) => {
+          const picked = document.querySelector(`input[name=q${i}]:checked`);
+          if (picked?.value === x.answer) score++;
+          const p = root.children[i].querySelector(".explain");
+          p.textContent = `คำตอบ: ${x.answer} — ${x.explain}`;
+          p.classList.remove("hidden");
+          root.children[i].classList.toggle(
+            "border-emerald-500",
+            picked?.value === x.answer,
+          );
+          root.children[i].classList.toggle(
+            "border-red-400",
+            picked?.value !== x.answer,
+          );
+        });
+        document.getElementById("score").textContent =
+          `คะแนน: ${score} / ${data.length}`;
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>แบบฝึกหัด</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main>
+      <h1>สมุดเยี่ยม</h1>
+      <form id="message-form">
+        <label for="name">ชื่อ</label><input id="name" required /><label
+          for="content"
+          >ข้อความ</label
+        ><textarea id="content" required></textarea><button>ส่งข้อความ</button>
+      </form>
+      <section id="messages" aria-live="polite"></section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

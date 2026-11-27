@@ -1,0 +1,11 @@
+body {
+  padding: 2rem;
+  font:
+    16px system-ui,
+    sans-serif;
+  transition: background 0.2s;
+}
+body.night {
+  background: #0f172a;
+  color: white;
+}

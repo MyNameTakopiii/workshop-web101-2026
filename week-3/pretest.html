@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>สัปดาห์ 3: แบบทดสอบ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-family: Prompt, sans-serif;
+      }
+      pre,
+      code {
+        font-family: ui-monospace, monospace;
+      }
+      .slide {
+        display: none;
+      }
+      .slide.active {
+        display: flex;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #2563eb;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-slate-100 text-slate-900">
+    <main class="mx-auto max-w-4xl px-5 py-8">
+      <a class="text-blue-700" href="../index.html">กลับหน้าแผนการสอน</a>
+      <header class="my-8">
+        <p class="text-sm text-blue-700">สัปดาห์ 03</p>
+        <h1 class="text-3xl font-semibold">แบบทดสอบก่อนเรียน</h1>
+        <p class="mt-2 text-slate-600">
+          เลือกคำตอบที่ถูกที่สุด คะแนนจะแสดงทันทีหลังตรวจคำตอบ
+        </p>
+      </header>
+      <div id="questions" class="space-y-5"></div>
+      <button
+        id="check"
+        class="mt-7 rounded-lg bg-slate-900 px-5 py-3 text-white"
+      >
+        ตรวจคะแนน
+      </button>
+      <p id="score" class="mt-4 text-xl font-semibold" aria-live="polite"></p>
+    </main>
+    <script>
+      const data = [
+        {
+          q: "ไฟล์ app.vue ทำหน้าที่ใดเป็นหลัก?",
+          options: [
+            "แสดงส่วนติดต่อผู้ใช้",
+            "เก็บ secret ของฐานข้อมูล",
+            "เปิด port ระบบปฏิบัติการ",
+          ],
+          answer: "แสดงส่วนติดต่อผู้ใช้",
+          explain: "app.vue เป็นส่วนหน้าบ้านที่ผู้ใช้เห็น",
+        },
+        {
+          q: "server/api/messages.get.js สร้าง route ใด?",
+          options: ["GET /api/messages", "POST /messages", "DELETE /api"],
+          answer: "GET /api/messages",
+          explain: "ชื่อไฟล์ลงท้าย .get.js จับคู่กับ GET และ path ตามตำแหน่งไฟล์",
+        },
+        {
+          q: "ref ใช้เพื่ออะไรใน Vue?",
+          options: [
+            "สร้างค่าที่ติดตามการเปลี่ยนแปลงได้",
+            "อ่านไฟล์ SQLite",
+            "ส่ง HTTP status",
+          ],
+          answer: "สร้างค่าที่ติดตามการเปลี่ยนแปลงได้",
+          explain: "ref ทำให้ UI ตอบสนองเมื่อค่าเปลี่ยน",
+        },
+        {
+          q: "HTTP POST มักใช้ทำอะไร?",
+          options: ["ส่งข้อมูลเพื่อสร้างรายการ", "อ่านรายการอย่างเดียว", "ลบไฟล์ในเครื่อง"],
+          answer: "ส่งข้อมูลเพื่อสร้างรายการ",
+          explain: "POST ส่งข้อมูลใน request body เพื่อสร้างหรือประมวลผลข้อมูล",
+        },
+        {
+          q: "สถานะใดหมายถึงสร้างข้อมูลสำเร็จ?",
+          options: ["201", "404", "500"],
+          answer: "201",
+          explain: "201 Created ใช้สื่อว่าคำขอสร้างทรัพยากรสำเร็จ",
+        },
+        {
+          q: "สถานะ 400 หมายถึงอะไร?",
+          options: ["ข้อมูลคำขอไม่ถูกต้อง", "ไม่พบ route", "เซิร์ฟเวอร์สำเร็จ"],
+          answer: "ข้อมูลคำขอไม่ถูกต้อง",
+          explain: "400 Bad Request มักใช้เมื่อข้อมูลจากผู้เรียกไม่ผ่านการตรวจ",
+        },
+        {
+          q: "defineEventHandler ใช้ทำอะไร?",
+          options: ["กำหนด handler ของ API", "จัด CSS", "สร้างตาราง HTML"],
+          answer: "กำหนด handler ของ API",
+          explain: "Nitro ใช้ defineEventHandler ห่อฟังก์ชันที่ตอบสนอง request",
+        },
+        {
+          q: "readBody(event) ใช้ทำอะไร?",
+          options: [
+            "อ่าน body ที่ client ส่งมา",
+            "อ่าน query selector",
+            "อ่านไฟล์ .env โดยตรง",
+          ],
+          answer: "อ่าน body ที่ client ส่งมา",
+          explain: "ต้อง await การอ่าน body แล้วตรวจข้อมูลก่อนใช้",
+        },
+        {
+          q: "SQLite เหมาะกับการเก็บข้อมูลแบบใด?",
+          options: [
+            "ฐานข้อมูลไฟล์ในเครื่อง",
+            "ฐานข้อมูลที่มีแต่ใน browser",
+            "บริการส่งอีเมล",
+          ],
+          answer: "ฐานข้อมูลไฟล์ในเครื่อง",
+          explain: "SQLite เก็บฐานข้อมูลในไฟล์ เหมาะกับงานเรียนและแอปขนาดเล็ก",
+        },
+        {
+          q: "คอลัมน์ใดเหมาะเป็นรหัสประจำข้อความ?",
+          options: ["id", "content", "created_at"],
+          answer: "id",
+          explain:
+            "id ระบุแถวแต่ละรายการได้ไม่ซ้ำ ส่วน content เป็นเนื้อหาและ created_at เป็นเวลา",
+        },
+      ];
+      const root = document.getElementById("questions");
+      root.innerHTML = data
+        .map(
+          (x, i) =>
+            `<fieldset class="rounded-xl border bg-white p-5"><legend class="font-semibold">${i + 1}. ${x.q}</legend><div class="mt-3 space-y-2">${x.options.map((o) => `<label class="flex gap-2"><input type="radio" name="q${i}" value="${o}"> <span>${o}</span></label>`).join("")}</div><p class="explain hidden mt-3 text-sm text-slate-700"></p></fieldset>`,
+        )
+        .join("");
+      document.getElementById("check").onclick = () => {
+        let score = 0;
+        data.forEach((x, i) => {
+          const picked = document.querySelector(`input[name=q${i}]:checked`);
+          if (picked?.value === x.answer) score++;
+          const p = root.children[i].querySelector(".explain");
+          p.textContent = `คำตอบ: ${x.answer} — ${x.explain}`;
+          p.classList.remove("hidden");
+          root.children[i].classList.toggle(
+            "border-emerald-500",
+            picked?.value === x.answer,
+          );
+          root.children[i].classList.toggle(
+            "border-red-400",
+            picked?.value !== x.answer,
+          );
+        });
+        document.getElementById("score").textContent =
+          `คะแนน: ${score} / ${data.length}`;
+      };
+    </script>
+  </body>
+</html>
